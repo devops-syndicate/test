@@ -1,0 +1,22 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: "test"
+  annotations:
+    github.com/project-slug: "devops-syndicate/test"
+    argocd/app-name: test
+    backstage.io/kubernetes-namespace: test
+    backstage.io/kubernetes-id: test
+    backstage.io/kubernetes-label-selector: 'app.oam.dev/name=test'
+    backstage.io/techdocs-ref: dir:.
+  links:
+    - title: Link to ArgoCD
+      url: http://argo-cd.127.0.0.1.nip.io/applications/test
+  tags:
+  - golang
+spec:
+  type: service
+  owner: team-b
+  lifecycle: production
+  providesApis:
+    - test-api
